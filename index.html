@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nebula+</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter;background:#030304;color:white;overflow-x:hidden}
+
+/* GLOBAL */
+:root{
+--accent:#e50914;
+--card:#111117;
+--soft:#8a8a9a;
+}
+
+/* TOP NAV */
+.nav{
+position:fixed;
+top:0;
+left:0;
+right:0;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 60px;
+background:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,0));
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:800;
+letter-spacing:2px;
+color:var(--accent);
+}
+
+.menu{display:flex;gap:28px;font-size:14px;color:#ddd}
+.menu span{cursor:pointer}
+.menu span:hover{color:white}
+
+.search{
+background:#15151d;
+border:none;
+padding:10px 16px;
+border-radius:30px;
+color:white;
+width:220px;
+}
+
+.profile{
+width:36px;height:36px;border-radius:50%;background:var(--accent);
+display:flex;align-items:center;justify-content:center;font-weight:600
+}
+
+.right{display:flex;align-items:center;gap:16px}
+
+/* HERO */
+.hero{
+height:90vh;
+display:flex;
+align-items:center;
+padding:0 80px;
+background:
+linear-gradient(to right,rgba(0,0,0,.9),rgba(0,0,0,.2)),
+url('https://images.unsplash.com/photo-1606813907291-d86efa9b94db?q=80&w=2070') center/cover;
+}
+
+.hero-content{max-width:650px}
+
+.hero h1{font-size:72px;font-weight:800;margin-bottom:18px}
+.hero p{color:#b5b5c3;line-height:1.6;margin-bottom:28px}
+
+.hero-buttons{display:flex;gap:14px}
+
+.btn-play{
+background:white;
+color:black;
+padding:12px 30px;
+border-radius:30px;
+font-weight:600;
+border:none;
+cursor:pointer
+}
+
+.btn-list{
+background:#1a1a22;
+color:white;
+padding:12px 30px;
+border-radius:30px;
+border:none;
+cursor:pointer
+}
+
+/* PLAYER */
+.player{
+padding:80px 80px 20px
+}
+
+.player-box{
+background:black;
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 40px 120px rgba(0,0,0,.9)
+}
+
+video{width:100%;height:520px;background:black}
+
+.player-info{padding:20px;background:#0d0d13}
+.player-info h2{margin-bottom:6px}
+.player-info p{color:var(--soft)}
+
+/* ROWS */
+.section{padding:30px 80px}
+.section h3{margin-bottom:16px;font-weight:600}
+
+.row{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px}
+.row::-webkit-scrollbar{height:6px}
+.row::-webkit-scrollbar-thumb{background:#333;border-radius:10px}
+
+.card{
+min-width:300px;
+background:var(--card);
+border-radius:10px;
+overflow:hidden;
+transition:.35s;
+cursor:pointer;
+position:relative
+}
+
+.card:hover{transform:scale(1.1)}
+
+.card img{width:100%;height:170px;object-fit:cover}
+
+.overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.6);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:42px;
+opacity:0;
+transition:.25s
+}
+
+.card:hover .overlay{opacity:1}
+
+.card-info{padding:14px}
+.card-info h4{font-size:15px;margin-bottom:6px}
+.card-info span{font-size:13px;color:var(--soft)}
+
+.meta{display:flex;gap:8px;margin-top:6px;font-size:12px}
+.badge{background:var(--accent);padding:2px 6px;border-radius:4px}
+
+/* FOOTER */
+footer{
+margin-top:60px;
+padding:40px;
+text-align:center;
+color:#777;
+border-top:1px solid #111
+}
+
+/* MOBILE */
+@media(max-width:900px){
+.hero{padding:40px}
+.hero h1{font-size:40px}
+.section{padding:30px}
+.player{padding:40px}
+video{height:280px}
+.nav{padding:0 20px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+<div class="logo">NEBULA+</div>
+
+<div class="menu">
+<span>Home</span>
+<span>Movies</span>
+<span>Series</span>
+<span>Trending</span>
+<span>My List</span>
+</div>
+
+<div class="right">
+<input class="search" id="search" placeholder="Search">
+<div class="profile">U</div>
+</div>
+</div>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Cinematic Universe</h1>
+<p>Stream premium movies, cinematic documentaries and immersive stories in one platform.</p>
+
+<div class="hero-buttons">
+<button class="btn-play" onclick="scrollToPlayer()">▶ Play</button>
+<button class="btn-list">+ My List</button>
+</div>
+</div>
+</section>
+
+<section class="player" id="playerSection">
+<div class="player-box">
+<video id="player" controls>
+<source src="https://samplelib.com/lib/preview/mp4/sample-5s.mp4" type="video/mp4">
+</video>
+
+<div class="player-info">
+<h2 id="videoTitle">Featured Film</h2>
+<p id="videoDesc">Choose a title below to begin watching</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h3>Trending Now</h3>
+<div class="row" id="row1"></div>
+</section>
+
+<section class="section">
+<h3>Popular Movies</h3>
+<div class="row" id="row2"></div>
+</section>
+
+<section class="section">
+<h3>Because You Watched</h3>
+<div class="row" id="row3"></div>
+</section>
+
+<footer>
+<p>© 2026 Nebula+ Streaming Platform</p>
+</footer>
+
+<script>
+
+const videos=[
+{title:"Nature World",desc:"Relaxing cinematic nature",rating:"4.8",thumb:"https://images.unsplash.com/photo-1501785888041-af3ef285b470",src:"https://samplelib.com/lib/preview/mp4/sample-5s.mp4"},
+{title:"Ocean Depths",desc:"Explore ocean mysteries",rating:"4.7",thumb:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e",src:"https://samplelib.com/lib/preview/mp4/sample-10s.mp4"},
+{title:"Mountain Escape",desc:"Epic hiking adventure",rating:"4.9",thumb:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",src:"https://samplelib.com/lib/preview/mp4/sample-15s.mp4"},
+{title:"Future Tech",desc:"Technology and innovation",rating:"4.6",thumb:"https://images.unsplash.com/photo-1518770660439-4636190af475",src:"https://samplelib.com/lib/preview/mp4/sample-20s.mp4"},
+{title:"City Nights",desc:"Fast paced city life",rating:"4.5",thumb:"https://images.unsplash.com/photo-1494526585095-c41746248156",src:"https://samplelib.com/lib/preview/mp4/sample-30s.mp4"}
+]
+
+const rows=[document.getElementById("row1"),document.getElementById("row2"),document.getElementById("row3")]
+
+const player=document.getElementById("player")
+const titleEl=document.getElementById("videoTitle")
+const descEl=document.getElementById("videoDesc")
+const search=document.getElementById("search")
+
+function createCard(v){
+const card=document.createElement("div")
+card.className="card"
+
+card.innerHTML=`
+<img src="${v.thumb}?auto=format&fit=crop&w=600&q=60">
+<div class="overlay">▶</div>
+<div class="card-info">
+<h4>${v.title}</h4>
+<span>${v.desc}</span>
+<div class="meta">
+<span class="badge">HD</span>
+<span>⭐ ${v.rating}</span>
+</div>
+</div>`
+
+card.addEventListener("click",()=>{
+player.src=v.src
+ titleEl.textContent=v.title
+ descEl.textContent=v.desc
+ document.getElementById("playerSection").scrollIntoView({behavior:"smooth"})
+})
+
+return card
+}
+
+function render(){
+rows.forEach(r=>r.innerHTML="")
+
+videos.forEach(v=>{
+rows[0].appendChild(createCard(v))
+rows[1].appendChild(createCard(v))
+rows[2].appendChild(createCard(v))
+})
+}
+
+render()
+
+search.addEventListener("input",()=>{
+const term=search.value.toLowerCase()
+const filtered=videos.filter(v=>v.title.toLowerCase().includes(term))
+rows[0].innerHTML=""
+filtered.forEach(v=>rows[0].appendChild(createCard(v)))
+})
+
+function scrollToPlayer(){
+document.getElementById("playerSection").scrollIntoView({behavior:"smooth"})}
+
+</script>
+
+</body>
+</html>
